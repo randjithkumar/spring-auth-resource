@@ -1,0 +1,27 @@
+server:
+  port: 8081 #8080
+
+spring:
+  application:
+    name: authserver
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9000
+  datasource:
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+#					curl http://localhost:8081/secure \
+#					  -H "Authorization: Bearer <ACCESS_TOKEN>"
+# Steps for Auth Token
+# Step 1: hit the below to get accesscode
+# curl -X POST http://localhost:9000/oauth2/token -u demo-client:demo-secret -d grant_type=client_credentials -d scope=read
+# {"access_token":"eyJraWQiOiJlZmVjZjk3YS1mMGZmLTQ0MzItODkxYi02ZGNmYjYwODZhYzUiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJkZW1vLWNsaWVudCIsImF1ZCI6ImRlbW8tY2xpZW50IiwibmJmIjoxNzY4NDczNzA3LCJzY29wZSI6WyJyZWFkIl0sImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTAwMCIsImV4cCI6MTc2ODQ3NDAwNywiaWF0IjoxNzY4NDczNzA3LCJqdGkiOiJlYmJjMTgyMC00ZGY1LTRkZmUtYjgxYy00ZGE0ZDA0NDcxOGYifQ.lqCDCCEYhenAJczOn1sqMUAVAHSFIKY8WvtaMfOPQv3pvSkfp0sm1lo6QD73TxYwAf-gxqzufBjYpTfwiqlORPIMLhsNQkMcWLzPPa3PnpI3cRg7uzyKQ0GvIo-s_kU7qsfM-JpXK2WJn0pjrfEDQp3iCue7jAK6ef7o-DRWVCjKMqUiFbGNBOhsXwqyn2-S1iXUFM2p5IcqkiYK-esF8YZiDX9VG8TpH7ZpP1HnA9fzCpgbRZR0VR1IrwR2ihMnJqO2ptNVjkLdxdnF6XEQpp8eTxr3KrnJgvKtDRf-c0zGSCTTrxguqtTAfbuuZ6DvKZVm45khxmBANGVcJIEAXg","scope":"read","token_type":"Bearer","expires_in":299}
+# Step 2: use the auth token to access the resource
+
+# curl http://localhost:8081/secure -H "Authorization: Bearer eyJraWQiOiJlZmVjZjk3YS1mMGZmLTQ0MzItODkxYi02ZGNmYjYwODZhYzUiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJkZW1vLWNsaWVudCIsImF1ZCI6ImRlbW8tY2xpZW50IiwibmJmIjoxNzY4NDczNzA3LCJzY29wZSI6WyJyZWFkIl0sImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTAwMCIsImV4cCI6MTc2ODQ3NDAwNywiaWF0IjoxNzY4NDczNzA3LCJqdGkiOiJlYmJjMTgyMC00ZGY1LTRkZmUtYjgxYy00ZGE0ZDA0NDcxOGYifQ.lqCDCCEYhenAJczOn1sqMUAVAHSFIKY8WvtaMfOPQv3pvSkfp0sm1lo6QD73TxYwAf-gxqzufBjYpTfwiqlORPIMLhsNQkMcWLzPPa3PnpI3cRg7uzyKQ0GvIo-s_kU7qsfM-JpXK2WJn0pjrfEDQp3iCue7jAK6ef7o-DRWVCjKMqUiFbGNBOhsXwqyn2-S1iXUFM2p5IcqkiYK-esF8YZiDX9VG8TpH7ZpP1HnA9fzCpgbRZR0VR1IrwR2ihMnJqO2ptNVjkLdxdnF6XEQpp8eTxr3KrnJgvKtDRf-c0zGSCTTrxguqtTAfbuuZ6DvKZVm45khxmBANGVcJIEAXg"
